@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sentiment Chatbot</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i class="fa-solid fa-face-smile logo-icon"></i>
+            </div>
+            
+            <button class="btn btn-primary" id="new-chat-btn">
+                <i class="fa-solid fa-plus"></i>
+                <span>New Chat</span>
+            </button>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="/" class="nav-item active">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>Chatroom</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dashboard" class="nav-item">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-bottom">
+                <button class="btn btn-secondary" id="clear-chat-btn">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>Clear Chat</span>
+                </button>
+                
+                <div class="theme-toggle" id="theme-toggle-btn">
+                    <span>Dark Mode</span>
+                    <i class="fa-solid fa-moon text-muted" id="theme-icon"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <h2 class="current-view-title">Sentiment Chatbot</h2>
+                
+                <!-- Search bar -->
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="Search coversation..." class="search-input" id="search-input">
+                </div>
+            </header>
+
+            <!-- Chat Window -->
+            <span class="chat-window">
+                <div class="messages-container" id="messages-container">
+                    <!-- Welcome Message -->
+                    <div class="message-row bot">
+                        <div class="avatar">AI</div>
+                        <div class="message-card">
+                            <div class="bubble">
+                                Hello! I'm your Sentiment Analysis Chatbot. 🤖 <br>
+                                Type a message and I'll analyze its mood in real time and respond accordingly. Try sharing how you're feeling right now!
+                            </div>
+                            <div class="message-meta">
+                                <span>System</span>
+                                <span class="sentiment-badge neutral">
+                                    <i class="fa-solid fa-face-meh"></i> Neutral
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Area -->
+                <div class="chat-input-area">
+                    <div class="chat-input-wrapper">
+                        <input type="text" placeholder="Send a message..." id="message-input" autocomplete="off">
+                        <button class="chat-submit-btn" id="send-btn">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </button>
+                    </div>
+                    <div class="chat-footer-text">
+                        Sentiment Analysis Chatbot powered by scikit-learn Linear SVM
+                    </div>
+                </div>
+            </span>
+
+            <!-- Search Results Overlay -->
+            <div class="search-results-overlay" id="search-overlay">
+                <div class="search-results-panel">
+                    <div class="search-results-header">
+                        <h3>Match Results</h3>
+                        <button class="close-search-btn" id="close-search-btn">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="search-list" id="search-results-list">
+                        <!-- Search items populated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Frontend logic script -->
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

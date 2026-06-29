@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Analytics & Performance</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- ChartJS library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i class="fa-solid fa-face-smile logo-icon"></i>
+            </div>
+            
+            <a href="/" class="btn btn-primary" style="text-decoration:none;">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Chat</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="/" class="nav-item">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>Chatroom</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dashboard" class="nav-item active">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-bottom">
+                <div class="theme-toggle" id="theme-toggle-btn">
+                    <span>Dark Mode</span>
+                    <i class="fa-solid fa-moon text-muted" id="theme-icon"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <h2 class="current-view-title">Analytics Dashboard</h2>
+            </header>
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-view">
+                <div class="dashboard-container">
+                    
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-conversations">0</span>
+                                <span class="stat-label">Total Conversations</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon indigo">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-messages">0</span>
+                                <span class="stat-label">Total Messages</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="fa-solid fa-face-smile"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-positive">0</span>
+                                <span class="stat-label">Positive Count</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon red">
+                                <i class="fa-solid fa-face-frown"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-negative">0</span>
+                                <span class="stat-label">Negative Count</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts & Wordclouds Grid -->
+                    <div class="charts-grid">
+                        <!-- Chart Card -->
+                        <div class="dashboard-card">
+                            <h3 class="dashboard-card-title">Sentiment Distribution</h3>
+                            <div class="chart-canvas-container">
+                                <canvas id="sentimentChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- CSV Batch Predict Card -->
+                        <div class="dashboard-card">
+                            <h3 class="dashboard-card-title">Batch Sentiment Prediction (CSV)</h3>
+                            <div class="upload-card-content">
+                                <p style="font-size: 13.5px; color: var(--text-secondary);">
+                                    Upload a CSV file containing tweets to run predictions on all of them. The CSV should contain a column named <code>Text</code> or <code>Tweet</code>.
+                                </p>
+                                <div class="drop-zone" id="drop-zone">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span class="drop-zone-text">Drag CSV file here or click to browse</span>
+                                    <input type="file" id="csv-file-input" accept=".csv" class="hidden">
+                                </div>
+                                <div class="upload-actions hidden" id="upload-actions">
+                                    <button class="btn btn-primary" id="analyze-csv-btn">
+                                        <i class="fa-solid fa-circle-play"></i> Run Prediction
+                                    </button>
+                                    <button class="btn btn-secondary" id="cancel-upload-btn">Cancel</button>
+                                </div>
+                                <div class="loading-container hidden" id="csv-loading" style="text-align: center; padding: 12px; font-weight: 500; color: var(--primary-color);">
+                                    <i class="fa-solid fa-circle-notch fa-spin"></i> Processing predictions...
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Positive Word Cloud Card -->
+                        <div class="dashboard-card">
+                            <h3 class="dashboard-card-title">Positive Tweets Word Cloud</h3>
+                            <div class="chart-canvas-container">
+                                <img src="/static/images/wordcloud_positive.png" alt="Positive Word Cloud" class="wordcloud-image" id="wordcloud-pos">
+                            </div>
+                        </div>
+
+                        <!-- Negative Word Cloud Card -->
+                        <div class="dashboard-card">
+                            <h3 class="dashboard-card-title">Negative Tweets Word Cloud</h3>
+                            <div class="chart-canvas-container">
+                                <img src="/static/images/wordcloud_negative.png" alt="Negative Word Cloud" class="wordcloud-image" id="wordcloud-neg">
+                            </div>
+                        </div>
+
+                        <!-- Top Words Card -->
+                        <div class="dashboard-card">
+                            <h3 class="dashboard-card-title">Most Frequent Vocabulary Words</h3>
+                            <div style="display: flex; flex-direction: column; gap: 16px;">
+                                <div>
+                                    <h4 style="font-size: 13px; color: var(--color-positive); margin-bottom: 8px;">Positive Words</h4>
+                                    <div class="word-list" id="pos-words-container">
+                                        <!-- tags -->
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 style="font-size: 13px; color: var(--color-negative); margin-bottom: 8px;">Negative Words</h4>
+                                    <div class="word-list" id="neg-words-container">
+                                        <!-- tags -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Model Comparison Card -->
+                        <div class="dashboard-card" style="grid-column: span 2;">
+                            <h3 class="dashboard-card-title">Model Performance & Comparison</h3>
+                            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;">
+                                Trained and evaluated on ~40,000 tweets. Top model is auto-loaded by the sentiment prediction engine.
+                            </p>
+                            <div class="comparison-table-wrapper">
+                                <table class="comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Classifier Model</th>
+                                            <th>Accuracy</th>
+                                            <th>Precision</th>
+                                            <th>Recall</th>
+                                            <th>F1-Score</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="comparison-tbody">
+                                        <!-- Rows generated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CSV Predictions Preview (shows up after prediction) -->
+                    <div class="dashboard-card csv-preview-card" id="csv-preview-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                            <h3 class="dashboard-card-title" style="border-bottom:none; padding-bottom:0;">Uploaded CSV Predictions Preview</h3>
+                            <a href="/api/download" class="btn btn-primary btn-sm" id="download-predictions-btn">
+                                <i class="fa-solid fa-download"></i> Download Full CSV
+                            </a>
+                        </div>
+                        <div class="comparison-table-wrapper csv-preview-container">
+                            <table class="comparison-table" id="csv-preview-table">
+                                <thead>
+                                    <!-- Dynamic headers -->
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Frontend logic script -->
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

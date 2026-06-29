@@ -1,0 +1,65 @@
+Timestamp,Session_ID,Role,Message,Sentiment,Confidence
+2026-06-29T20:12:07.787022,session_31j581c90,user,"I am feeling so happy today, this is awesome!",Positive,73.24
+2026-06-29T20:12:07.787022,session_31j581c90,bot,Fabulous! Reading this made me smile. 😊 I hope this positive streak continues for you! What's next on your agenda?,Positive,73.24
+2026-06-29T20:12:32.253792,session_31j581c90,user,I am going to the supermarket now.,Neutral,43.14
+2026-06-29T20:12:32.254704,session_31j581c90,bot,I see. 😐 That's interesting! Can you tell me a bit more about that?,Neutral,43.14
+2026-06-29T20:13:01.378830,session_31j581c90,user,"I am so sad, my favorite plant died.",Neutral,43.47
+2026-06-29T20:13:01.382724,session_31j581c90,bot,"Got it. 👍 How do you feel about it in general, or is it just something on your mind?",Neutral,43.47
+2026-06-29T20:15:03.834763,api_test_session,user,I love this chatbot! It is incredibly helpful and makes me so happy! 😊,Positive,51.8
+2026-06-29T20:15:03.834763,api_test_session,bot,Fabulous! Reading this made me smile. 😊 I hope this positive streak continues for you! What's next on your agenda?,Positive,51.8
+2026-06-29T20:15:03.841405,api_test_session,user,Today is Tuesday. I will go for a walk at 5 PM.,Neutral,82.31
+2026-06-29T20:15:03.842782,api_test_session,bot,Neutral grounds! 😐 I'd love to hear more details if you're willing to share. What led to this?,Neutral,82.31
+2026-06-29T20:15:03.847726,api_test_session,user,"I hate this, it is raw frustration and absolutely terrible. I feel so sad and disappointed. 😞",Negative,87.39
+2026-06-29T20:15:03.848231,api_test_session,bot,I'm sending positive thoughts your way. 💖 It's perfectly fine to take a breeder and step back when things get overwhelming. What's one small thing that might help you feel a bit better?,Negative,87.39
+2026-06-29T20:15:03.898604,batch_upload,user_batch,This is an amazing day and I am so excited!,Positive,89.45
+2026-06-29T20:15:03.900613,batch_upload,user_batch,I feel so terrible and depressed today.,Neutral,48.33
+2026-06-29T20:15:03.900613,batch_upload,user_batch,I have a meeting at 3 PM in the conference room.,Positive,56.91
+2026-06-29T20:15:03.901612,batch_upload,user_batch,I love python coding it is extremely fun!,Positive,75.85
+2026-06-29T20:15:03.901612,batch_upload,user_batch,The weather is typical for this season.,Positive,57.75
+2026-06-29T20:15:03.902613,batch_upload,user_batch,I hate getting stuck in heavy traffic jams.,Negative,72.52
+2026-06-29T20:15:26.495918,api_test_session,user,I love this chatbot! It is incredibly helpful and makes me so happy! 😊,Positive,51.8
+2026-06-29T20:15:26.496937,api_test_session,bot,That's the spirit! 🚀 Keep that positive momentum going. You're doing an amazing job!,Positive,51.8
+2026-06-29T20:16:35.170748,api_test_session,user,I love this chatbot! It is incredibly helpful and makes me so happy! 😊,Positive,51.8
+2026-06-29T20:16:35.170748,api_test_session,bot,That's the spirit! 🚀 Keep that positive momentum going. You're doing an amazing job!,Positive,51.8
+2026-06-29T20:16:35.177180,api_test_session,user,Today is Tuesday. I will go for a walk at 5 PM.,Neutral,82.31
+2026-06-29T20:16:35.177180,api_test_session,bot,Fair enough! 😐 What do you think the next step should be?,Neutral,82.31
+2026-06-29T20:16:35.183050,api_test_session,user,"I hate this, it is raw frustration and absolutely terrible. I feel so sad and disappointed. 😞",Negative,87.39
+2026-06-29T20:16:35.183050,api_test_session,bot,"I hear you, and I'm here for you. 😐 Tough times don't last, but tough people do. Would you like to talk it out or focus on something else?",Negative,87.39
+2026-06-29T20:16:35.224294,batch_upload,user_batch,This is an amazing day and I am so excited!,Positive,89.45
+2026-06-29T20:16:35.224294,batch_upload,user_batch,I feel so terrible and depressed today.,Neutral,48.33
+2026-06-29T20:16:35.225843,batch_upload,user_batch,I have a meeting at 3 PM in the conference room.,Positive,56.91
+2026-06-29T20:16:35.226354,batch_upload,user_batch,I love python coding it is extremely fun!,Positive,75.85
+2026-06-29T20:16:35.226894,batch_upload,user_batch,The weather is typical for this season.,Positive,57.75
+2026-06-29T20:16:35.226894,batch_upload,user_batch,I hate getting stuck in heavy traffic jams.,Negative,72.52
+2026-06-29T20:16:45.425980,api_test_session,user,I love this chatbot! It is incredibly helpful and makes me so happy! 😊,Positive,51.8
+2026-06-29T20:16:45.426987,api_test_session,bot,That's wonderful to hear! 😊 Keep up that fantastic energy. What else has been going well for you today?,Positive,51.8
+2026-06-29T20:17:10.488886,api_test_session,user,I love this chatbot! It is incredibly helpful and makes me so happy! 😊,Positive,51.8
+2026-06-29T20:17:10.489881,api_test_session,bot,That is excellent! 🎉 Your positive attitude is contagious. What inspired this great mood?,Positive,51.8
+2026-06-29T20:17:10.493693,api_test_session,user,Today is Tuesday. I will go for a walk at 5 PM.,Neutral,82.31
+2026-06-29T20:17:10.493693,api_test_session,bot,"Got it. 👍 How do you feel about it in general, or is it just something on your mind?",Neutral,82.31
+2026-06-29T20:17:10.497763,api_test_session,user,"I hate this, it is raw frustration and absolutely terrible. I feel so sad and disappointed. 😞",Negative,87.39
+2026-06-29T20:17:10.497763,api_test_session,bot,That sounds really challenging. 😞 Please be kind to yourself today. Is there anything specific I can help you process or brainstorm solutions for?,Negative,87.39
+2026-06-29T20:17:10.560248,batch_upload,user_batch,This is an amazing day and I am so excited!,Positive,89.45
+2026-06-29T20:17:10.561249,batch_upload,user_batch,I feel so terrible and depressed today.,Neutral,48.33
+2026-06-29T20:17:10.561249,batch_upload,user_batch,I have a meeting at 3 PM in the conference room.,Positive,56.91
+2026-06-29T20:17:10.562145,batch_upload,user_batch,I love python coding it is extremely fun!,Positive,75.85
+2026-06-29T20:17:10.563591,batch_upload,user_batch,The weather is typical for this season.,Positive,57.75
+2026-06-29T20:17:10.563591,batch_upload,user_batch,I hate getting stuck in heavy traffic jams.,Negative,72.52
+2026-06-29T20:17:19.127429,api_test_session,user,I love this chatbot! It is incredibly helpful and makes me so happy! 😊,Positive,51.8
+2026-06-29T20:17:19.128106,api_test_session,bot,Fabulous! Reading this made me smile. 😊 I hope this positive streak continues for you! What's next on your agenda?,Positive,51.8
+2026-06-29T20:17:19.131536,api_test_session,user,Today is Tuesday. I will go for a walk at 5 PM.,Neutral,82.31
+2026-06-29T20:17:19.131536,api_test_session,bot,Fair enough! 😐 What do you think the next step should be?,Neutral,82.31
+2026-06-29T20:17:19.135337,api_test_session,user,"I hate this, it is raw frustration and absolutely terrible. I feel so sad and disappointed. 😞",Negative,87.39
+2026-06-29T20:17:19.136841,api_test_session,bot,That sounds really challenging. 😞 Please be kind to yourself today. Is there anything specific I can help you process or brainstorm solutions for?,Negative,87.39
+2026-06-29T20:17:19.185033,batch_upload,user_batch,This is an amazing day and I am so excited!,Positive,89.45
+2026-06-29T20:17:19.186035,batch_upload,user_batch,I feel so terrible and depressed today.,Neutral,48.33
+2026-06-29T20:17:19.187059,batch_upload,user_batch,I have a meeting at 3 PM in the conference room.,Positive,56.91
+2026-06-29T20:17:19.188186,batch_upload,user_batch,I love python coding it is extremely fun!,Positive,75.85
+2026-06-29T20:17:19.188186,batch_upload,user_batch,The weather is typical for this season.,Positive,57.75
+2026-06-29T20:17:19.188186,batch_upload,user_batch,I hate getting stuck in heavy traffic jams.,Negative,72.52
+2026-06-29T20:27:39.522810,session_bq7l2v6yn,user,how are you,Neutral,50.0
+2026-06-29T20:27:39.522810,session_bq7l2v6yn,bot,I see. 😐 That's interesting! Can you tell me a bit more about that?,Neutral,50.0
+2026-06-29T20:27:51.404937,session_bq7l2v6yn,user,i am sad totay,Negative,68.42
+2026-06-29T20:27:51.404937,session_bq7l2v6yn,bot,That sounds really challenging. 😞 Please be kind to yourself today. Is there anything specific I can help you process or brainstorm solutions for?,Negative,68.42
+2026-06-29T20:28:06.800563,session_bq7l2v6yn,user,how we can solve the rubics cube,Positive,62.99
+2026-06-29T20:28:06.800563,session_bq7l2v6yn,bot,That's wonderful to hear! 😊 Keep up that fantastic energy. What else has been going well for you today?,Positive,62.99

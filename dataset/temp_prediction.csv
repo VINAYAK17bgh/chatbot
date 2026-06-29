@@ -1,0 +1,7 @@
+Text,Predicted_Sentiment,Confidence_Percent
+This is an amazing day and I am so excited!,Positive,89.45
+I feel so terrible and depressed today.,Neutral,48.33
+I have a meeting at 3 PM in the conference room.,Positive,56.91
+I love python coding it is extremely fun!,Positive,75.85
+The weather is typical for this season.,Positive,57.75
+I hate getting stuck in heavy traffic jams.,Negative,72.52

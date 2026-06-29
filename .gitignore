@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+.Python
+env/
+venv/
+.venv/
+
+# Large dataset files (too big for GitHub)
+dataset/raw_twitter_training.csv
+dataset/twitter_40k.csv
+dataset/twitter_40k_preprocessed.csv
+
+# Logs and temp files
+stderr.log
+test_results.log
+test_output.log
+*.log
+
+# Pickle model files (large, can be regenerated)
+# model.pkl
+# vectorizer.pkl
